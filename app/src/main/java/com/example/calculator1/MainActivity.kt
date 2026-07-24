@@ -236,36 +236,9 @@ fun solveExpression(expression: String): String {
 
     if (result.isNaN()) return "Error"
 
-    val numberStr = result.toString()
+    val formatted = formatSmart(result)
 
-    return if (numberStr.contains("E")) {
-        val parts = numberStr.split("E")
-        val base = parts[0].toDouble()
-        val exponent = parts[1].toInt()
-
-        val fullNumber = (base * Math.pow(10.0, exponent.toDouble())).toLong().toString()
-
-        if (fullNumber.length <= 12) {
-            fullNumber
-        } else {
-            val formattedBase = String.format("%.6f", base).trimEnd('0').trimEnd('.')
-            "$formattedBase × 10^$exponent"
-        }
-
-    } else {
-        val clean = numberStr.replace(".0", "")
-
-        if (clean.length <= 12) {
-            clean
-        } else {
-            val num = clean.toDouble()
-            val exponent = Math.floor(Math.log10(num)).toInt()
-            val base = num / Math.pow(10.0, exponent.toDouble())
-
-            val formattedBase = String.format("%.6f", base).trimEnd('0').trimEnd('.')
-            "$formattedBase × 10^$exponent"
-        }
-    }
+    return formatted
 }
 fun getCurrentNumber(expression: String): String {
     return expression.split("+", "-", "*", "/").last()
@@ -276,7 +249,6 @@ fun formatSmart(value: Double): String {
         .stripTrailingZeros()
         .toPlainString()
 
-    // Remove minus sign & decimal for digit count
     val digitCount = plain.replace("-", "").replace(".", "").length
 
     return if (digitCount <= 12) {
@@ -291,5 +263,4 @@ fun formatSmart(value: Double): String {
         "$base × 10^$exponent"
     }
 }
-
 
