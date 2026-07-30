@@ -243,9 +243,9 @@ fun solveExpression(expression: String): String {
 fun getCurrentNumber(expression: String): String {
     return expression.split("+", "-", "*", "/").last()
 }
-fun formatSmart(value: Double): String {
+fun formatSmart(result: Double): String {
 
-    val plain = java.math.BigDecimal(value.toString())
+    val plain = java.math.BigDecimal(result.toString())
         .stripTrailingZeros()
         .toPlainString()
 
@@ -254,7 +254,7 @@ fun formatSmart(value: Double): String {
     return if (digitCount <= 12) {
         plain
     } else {
-        val sci = String.format("%.6E", value)
+        val sci = String.format("%.6E", result)
         val parts = sci.split("E")
 
         val base = parts[0].replace(".0", "")
